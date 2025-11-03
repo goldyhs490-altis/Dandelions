@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Card for Bhagyashiri Ji</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- General Setup --- */
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+            color: #fff;
+            user-select: none;
+        }
+
+        /* --- Global Full-Screen Page Style --- */
+        .full-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+            transition: opacity 1s ease-out;
+            z-index: 100;
+        }
+        .hidden {
+            opacity: 0 !important;
+            pointer-events: none;
+            z-index: 0 !important;
+        }
+        .video-background {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 90;
+        }
+        
+        /* --- Stage 1: Music Heart Button Screen --- */
+        #initial-page {
+            z-index: 120;
+        }
+
+        #music-toggle-center {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #e63946; 
+            font-size: 8em; 
+            text-shadow: 0 0 20px rgba(230, 57, 70, 0.9), 0 0 5px rgba(255, 255, 255, 0.5);
+            animation: heart-pulse 1.5s infinite alternate;
+            transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+            z-index: 130;
+        }
+        #music-toggle-center:hover {
+            transform: scale(1.1);
+        }
+        @keyframes heart-pulse {
+            from { opacity: 0.9; transform: scale(1); }
+            to { opacity: 1; transform: scale(1.1); }
+        }
+        
+        /* --- Stage 2: Portal Entrance Screen --- */
+        #portal-page {
+            z-index: 110; 
+            display: none; 
+        }
+        #portal-page.active {
+            display: flex;
+        }
+
+        /* Click to Enter Button */
+        #portal-button {
+            position: relative; 
+            z-index: 100;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em; 
+            font-weight: 700;
+            color: #fff;
+            padding: 20px 40px; 
+            border: 4px solid #00f0ff; 
+            border-radius: 15px;
+            text-shadow: 0 0 20px #00f0ff, 0 0 8px rgba(0, 240, 255, 0.9);
+            background-color: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(3px);
+            animation: portal-pulse 1.5s infinite alternate;
+            cursor: pointer;
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out; 
+        }
+        
+        #portal-button.hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+        }
+
+        @keyframes portal-pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+
+        /* --- Stage 3: Winter Wonder Card --- */
+        #card-page {
+            z-index: 50;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 2s ease-in, transform 2s ease-in;
+            display: none; 
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #card-page.active {
+            opacity: 1;
+            transform: scale(1);
+            display: block;
+        }
+
+        /* --- Background Image and Effects --- */
+        #pic-container {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            background-image: url('picture.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(0px) brightness(1); 
+            transform: scale(1.05); 
+            transition: filter 3s ease-out, transform 8s ease-in-out;
+        }
+        @keyframes portal-reveal {
+            0% { filter: blur(10px) brightness(0.5); transform: scale(0.8); }
+            100% { filter: blur(0px) brightness(1); transform: scale(1.05); }
+        }
+        @keyframes wind-effect {
+            0% { background-position: 50% 50%; transform: scale(1.05); }
+            50% { background-position: 51% 51%; transform: scale(1.06); }
+            100% { background-position: 50% 50%; transform: scale(1.05); }
+        }
+        #pic-container.active {
+            animation: wind-effect 60s ease-in-out infinite alternate, portal-reveal 2s forwards;
+        }
+
+        /* --- Snowfall Animation (Three Layers) --- */
+        .snow-layer-1, .snow-layer-2, .snow-layer-3 {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; background-repeat: repeat;
+        }
+        .snow-layer-1 { background-image: radial-gradient(0.5px 0.5px at 10% 20%, #ffffff, transparent), radial-gradient(0.5px 0.5px at 70% 80%, #ffffff, transparent), radial-gradient(0.5px 0.5px at 30% 90%, #ffffff, transparent); animation: snowfall 15s linear infinite; }
+        .snow-layer-2 { background-image: radial-gradient(0.8px 0.8px at 25% 15%, #ffffff, transparent), radial-gradient(0.8px 0.8px at 60% 70%, #ffffff, transparent); animation: snowfall 20s linear infinite; opacity: 0.7; filter: blur(0.5px); }
+        .snow-layer-3 { background-image: radial-gradient(1.2px 1.2px at 5% 50%, #ffffff, transparent), radial-gradient(1.2px 1.2px at 90% 10%, #ffffff, transparent); animation: snowfall 25s linear infinite; opacity: 0.5; filter: blur(1px); }
+        @keyframes snowfall {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 0% 100vh; }
+        }
+
+        /* ---------------------------------------------------- */
+        /* --- Lines Display (Centered) --- */
+        #lines-container {
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            text-align: center; 
+            z-index: 70; 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 3em; 
+            line-height: 1.2; 
+            color: #d8f7ff; 
+            text-shadow: 0 0 15px rgba(0, 150, 255, 0.9), 0 0 5px rgba(255, 255, 255, 0.5); 
+            font-weight: 700; 
+            width: 80%; 
+            max-width: 800px;
+        }
+        .line {
+            opacity: 0; 
+            transition: opacity 1s ease-in-out; 
+            position: absolute; 
+            width: 100%; 
+            left: 0; 
+            top: 0;
+        }
+        .line.visible {
+            opacity: 1;
+        }
+
+        /* --- Final Message Style - MODIFIED SIZE AND POSITIONING --- */
+        .final-message {
+            /* Position overrides for the final message */
+            position: static !important; 
+            transform: none !important; 
+            
+            font-size: 3em; /* Reduced size */
+            color: #ffcccc; 
+            text-shadow: 0 0 15px #ff0066, 0 0 5px rgba(255, 255, 255, 0.8);
+            animation: message-pulse 1.5s infinite alternate; 
+            
+            display: block; 
+            width: 100%;
+        }
+        /* ---------------------------------------------------- */
+        
+        @keyframes message-pulse {
+            from { opacity: 0.95; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <audio id="portal-sound" src="portal sound.mp3" preload="auto"></audio>
+    <audio id="wind-sound" src="winter wind.mp3" loop preload="auto"></audio>
+    <audio id="song-sound" src="Dandelions.mp3" loop preload="auto"></audio>
+
+    <div id="initial-page" class="full-page">
+        <button id="music-toggle-center" aria-label="Play Background Music">
+            <i class="fas fa-heart"></i>
+        </button>
+    </div>
+
+    <div id="portal-page" class="full-page">
+        <video id="portal-video" class="video-background" src="video.mp4" loop muted playsinline></video>
+        
+        <div id="portal-button">Click to enter the portal...</div>
+    </div>
+
+    <div id="card-page">
+        <div id="pic-container"></div>
+        <div class="snow-layer-3"></div>
+        <div class="snow-layer-2"></div>
+        <div class="snow-layer-1"></div>
+        
+        <div id="lines-container">
+            </div>
+    </div>
+
+    <script>
+        const initialPage = document.getElementById('initial-page');
+        const portalPage = document.getElementById('portal-page');
+        const cardPage = document.getElementById('card-page');
+        const portalVideo = document.getElementById('portal-video');
+        const portalSound = document.getElementById('portal-sound');
+        const windSound = document.getElementById('wind-sound');
+        const songSound = document.getElementById('song-sound');
+        const musicToggle = document.getElementById('music-toggle-center');
+        const portalButton = document.getElementById('portal-button');
+        const linesContainer = document.getElementById('lines-container');
+
+        // --- Configuration ---
+        const lines = [
+            "meri jaan.",
+            "tum bhoot pyaari ho.",
+            "mere liye tum bhoot important ho baby.",
+            "tumhari smile.",
+            "tumhari happiness.",
+            "tumhari har cheze.",
+            "tumhari har baat.",
+            "yeh sab mere liye bhoot important hai.",
+            "i just wanna make you happy.",
+            "tumhe hamesha khush rakhna chahta huu.",
+            "tumhare sath khushi khushi puri life bitana chahta huu.",
+            "har second, har minute.",
+            "har hour, har day.",
+            " har month, har year.",
+            " hamesha tumhare saath rehna hai mujhe always ever and forever.",
+            "Yours, always and forever.",
+            // FINAL MESSAGE ADDED HERE
+            "I LOVE YOU GOOD NIGHT \u{1F496}\u{1F319}", // Pink Heart and Crescent Moon Emojis
+        ];
+        const lineDisplayTime = 5000; 
+        const initialSongVolume = 0.1;
+        const finalSongVolume = 0.6;
+        let isSongPlaying = false;
+        let songVolumeInterval;
+
+
+        // --- Stage 1: Handle Music Button Click ---
+        musicToggle.addEventListener('click', () => {
+            // 1. Start the music on low volume
+            songSound.volume = initialSongVolume;
+            songSound.play().then(() => {
+                isSongPlaying = true;
+                musicToggle.style.color = '#38b000'; 
+            }).catch(e => {
+                console.error("Song playback failed:", e);
+            });
+
+            // 2. Hide the heart button and initial page
+            musicToggle.classList.add('hidden');
+            initialPage.classList.add('hidden');
+
+            // 3. Show the Portal Page (Stage 2)
+            setTimeout(() => {
+                initialPage.style.display = 'none';
+                portalPage.classList.add('active');
+                
+                portalVideo.play().catch(e => console.log("Video failed to autoplay in Stage 2:", e));
+
+            }, 500); 
+        });
+
+
+        // --- Stage 2: Handle Portal Button Click ---
+        portalButton.addEventListener('click', () => {
+            // 1. Hide the portal button
+            portalButton.classList.add('hidden');
+            
+            // 2. Fade in the song volume (if playing)
+            if (isSongPlaying) {
+                fadeInSongVolume();
+            }
+
+            // 3. Start the transition to the final card
+            setTimeout(proceedToFinalCard, 300);
+        });
+
+        // --- Transition to Stage 3 Function ---
+        function proceedToFinalCard() {
+            // 1. Hide the video/portal page (background fade)
+            portalPage.style.opacity = '0';
+            
+            // 2. Stop the video and play portal sound
+            portalVideo.pause();
+            portalSound.play();
+
+            // 3. Start the transition to the main card
+            setTimeout(() => {
+                portalPage.style.display = 'none';
+                cardPage.classList.add('active'); 
+
+                // 4. Start the wind sound
+                windSound.volume = 0.4;
+                windSound.play().catch(e => console.log("Wind sound failed to autoplay:", e));
+
+                // 5. Apply the portal entry animation to the image
+                document.getElementById('pic-container').classList.add('active'); 
+                
+                // 6. Start showing the lines
+                setTimeout(startLineDisplay, 2500); 
+            }, 1000); 
+        }
+
+        // --- Utility Functions ---
+        const fadeInSongVolume = () => {
+            const step = 0.05; 
+            const duration = 100; 
+
+            if (songSound.volume < finalSongVolume) {
+                songVolumeInterval = setInterval(() => {
+                    if (songSound.volume < finalSongVolume) {
+                        songSound.volume = Math.min(finalSongVolume, songSound.volume + step);
+                    } else {
+                        clearInterval(songVolumeInterval);
+                    }
+                }, duration);
+            }
+        };
+
+        // --- MODIFIED: Lines will display only once, stopping on the final message ---
+        function startLineDisplay() {
+            let lineIndex = 0;
+            const displayNextLine = () => {
+                const currentVisibleLine = linesContainer.querySelector('.line.visible');
+                
+                if (currentVisibleLine) {
+                    currentVisibleLine.classList.remove('visible');
+                    
+                    // Only remove the line if it is NOT the final message. 
+                    // This keeps the final message element in the DOM after its transition.
+                    if (!currentVisibleLine.classList.contains('final-message')) {
+                        setTimeout(() => { currentVisibleLine.remove(); }, 1000); 
+                    }
+                }
+
+                if (lineIndex < lines.length) {
+                    const newLine = document.createElement('div');
+                    newLine.className = 'line';
+                    
+                    // Check if it's the last line (the final message)
+                    if (lineIndex === lines.length - 1) {
+                        newLine.classList.add('final-message');
+                    }
+
+                    newLine.textContent = lines[lineIndex];
+                    linesContainer.appendChild(newLine);
+                    
+                    void newLine.offsetWidth; 
+                    newLine.classList.add('visible');
+                    
+                    lineIndex++;
+                    
+                    // Continue the sequence
+                    setTimeout(displayNextLine, lineDisplayTime);
+                } else {
+                    // All lines have been displayed. Stop the loop.
+                    
+                    // Ensure the final message remains visible after its fade out/in transition
+                    const finalMessage = linesContainer.querySelector('.final-message');
+                    if (finalMessage) {
+                        finalMessage.classList.add('visible');
+                    }
+                    
+                    // DO NOT call displayNextLine again, thus stopping the loop.
+                }
+            };
+            displayNextLine();
+        }
+
+        // --- Initial Setup ---
+        document.addEventListener('DOMContentLoaded', () => {
+            portalVideo.muted = true;
+            portalVideo.load();
+        });
+
+    </script>
+</body>
+</html>
